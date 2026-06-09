@@ -1,0 +1,35 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body { font-family:'Segoe UI',Roboto,sans-serif; background:linear-gradient(135deg,#667eea 0%,#764ba2 100%); min-height:100vh; padding:20px; color:#fff; }
+
+.container { max-width:1200px; margin:0 auto; }
+
+header.header { background:rgba(255,255,255,.95); border-radius:20px; padding:12px 25px; margin-bottom:40px; display:flex; justify-content:space-between; align-items:center; box-shadow:0 10px 25px rgba(0,0,0,.1); }
+
+.logo { display:flex; align-items:center; gap:12px; }
+.logo h1 { font-size:22px; background:linear-gradient(135deg,#667eea,#764ba2); -webkit-text-fill-color:transparent; -webkit-background-clip:text; }
+
+.logo-icon, .user-avatar { width:40px; height:40px; background:linear-gradient(135deg,#667eea,#764ba2); border-radius:10px; display:flex; align-items:center; justify-content:center; color:#fff; }
+
+.user-profile-btn { display:flex; align-items:center; gap:12px; text-decoration:none; background:#f8f9fa; padding:5px 15px; border-radius:50px; color:#444; font-weight:600; transition:transform .3s, background .3s; }
+.user-profile-btn:hover { transform:translateY(-2px); background:#fff; }
+
+.user-avatar { border-radius:50%; width:32px; height:32px; }
+
+.hero { text-align:center; margin-bottom:2.5rem; }
+.hero h2 { font-size:2.1rem; margin-bottom:.5rem; }
+
+.features { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.5rem; max-width:900px; margin:0 auto; opacity:.9; }
+.feature-item { display:flex; align-items:center; gap:.7rem; }
+
+.grid.single { max-width:580px; margin:0 auto 3rem; }
+
+.card { background:#fff; border-radius:15px; padding:2.2rem; text-decoration:none; color:#333; display:block; position:relative; }
+a.card:hover { transform:translateY(-5px); box-shadow:0 15px 40px rgba(0,0,0,.2); }
+
+.card::before { content:''; position:absolute; inset:0 0 auto 0; height:5px;}
+
+.card-icon { width:60px; height:60px; background:linear-gradient(135deg,#667eea,#764ba2); border-radius:12px; display:flex; align-items:center; justify-content:center; margin-bottom:1.5rem; color:#fff; font-size:30px; }
+
+.card h3 { margin-bottom:10px; font-size:1.6rem; }
+.card p { color:#666; line-height:1.5; }

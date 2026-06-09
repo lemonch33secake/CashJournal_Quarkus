@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Journal erstellen</title>
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/journals.css">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="view-header">
+            <a href="/journals/getall" class="back-link"><iconify-icon icon="mdi:arrow-left"></iconify-icon></a>
+            <h1>Neues Journal</h1>
+        </header>
+
+        <div class="card form-card">
+            <form method="post" action="/journals/createJournal" class="styled-form">
+                <div class="input-group">
+                    <label>Beschreibung</label>
+                    <input type="text" name="name" required>
+                </div>
+                
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Von</label>
+                        <input type="date" name="start_date" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Bis</label>
+                        <input type="date" name="end_date" required>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a href="/journals/getall" class="btn-cancel">Abbrechen</a>
+                    <button type="submit" class="btn-submit">
+                        Speichern
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+        const startDateInput = document.querySelector('input[name="start_date"]');
+        const endDateInput = document.querySelector('input[name="end_date"]');
+
+        startDateInput.addEventListener('change', function() {
+            endDateInput.min = startDateInput.value;
+            
+            if (endDateInput.value && endDateInput.value < startDateInput.value) {
+                endDateInput.value = "";
+            }
+        });
+    </script>
+</body>
+</html>

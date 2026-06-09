@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Belege Übersicht</title>
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/receipts.css">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="view-header">
+            <a href="/" class="back-link"><iconify-icon icon="mdi:arrow-left"></iconify-icon></a>
+            <h1>Alle Belege</h1>
+        </header>
+
+        <div class="card table-card">
+            {#if receipts.isEmpty()}
+                <div style="text-align: center; padding: 20px; color: #888;">
+                    <iconify-icon icon="mdi:file-search-outline" style="font-size: 3rem; opacity: 0.3;"></iconify-icon>
+                    <p>Keine Belege gefunden.</p>
+                </div>
+            {#else}
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 80px;">ID</th>
+                            <th>Beschreibung</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {#for receipt in receipts}
+                            <tr>
+                                <td><span style="color: #aaa; font-weight: 500;">#{receipt.id}</span></td>
+                                <td style="font-weight: 700;">{receipt.description}</td>
+                            </tr>
+                        {/for}
+                    </tbody>
+                </table>
+            {/if}
+        </div>
+    </div>
+</body>
+</html>

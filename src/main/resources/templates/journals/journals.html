@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Journals Übersicht</title>
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/journals.css">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="view-header">
+            <a href="/" class="back-link"><iconify-icon icon="mdi:arrow-left"></iconify-icon></a>
+            <h1>Meine Journals</h1>
+        </div>
+
+        <div class="main-actions">
+            <form method="get" action="/journals/getJournal">
+                <button type="submit" class="btn-primary">
+                    <iconify-icon icon="mdi:plus-circle-outline"></iconify-icon> Neues Journal
+                </button>
+            </form>
+            {#if !journals.isEmpty()}
+                <form method="get" action="/journals/getAdd">
+                    <button type="submit" class="btn-secondary-outline">
+                        <iconify-icon icon="mdi:file-plus-outline"></iconify-icon> Beleg hinzufügen
+                    </button>
+                </form>
+            {/if}
+        </div>
+
+        <div class="card table-card">
+            {#if journals.isEmpty()}
+                <div class="empty-state">
+                    <iconify-icon icon="mdi:folder-open-outline"></iconify-icon>
+                    <p>Noch keine Journals vorhanden.</p>
+                </div>
+            {#else}
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name des Journals</th>
+                                <th>Zeitraum</th>
+                                <th class="text-right">Aktionen</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {#for journal in journals}
+                                <tr onclick="window.location.href='/journals/{journal.id}/get'">
+                                    <td>
+                                        <div class="journal-name-cell">
+                                            <span class="journal-title-text">{journal.name}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="date-badge">
+                                            {journal.start_date} <iconify-icon icon="mdi:arrow-right" class="sep"></iconify-icon> {journal.end_date}
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="action-group">
+                                            {#if journal.ownerUsername == currentUsername}
+                                                <a href="/journals/{journal.id}/share" class="action-btn share-btn" title="Teilen">
+                                                    <iconify-icon icon="mdi:share-variant"></iconify-icon>
+                                                </a>
+                                                <form method="post" action="/journals/{journal.id}/delete">
+                                                    <button type="submit" class="action-btn delete-btn" title="Löschen">
+                                                        <iconify-icon icon="mdi:trash-can-outline"></iconify-icon>
+                                                    </button>
+                                                </form>
+                                            {#else}
+                                                <form method="post" action="/journals/{journal.id}/remove-self" onsubmit="return confirm('Dieses Journal wirklich verlassen?')">
+                                                    <button type="submit" class="action-btn leave-btn" title="Journal verlassen">
+                                                        <iconify-icon icon="mdi:account-minus-outline"></iconify-icon>
+                                                    </button>
+                                                </form>
+                                            {/if}
+                                        </div>
+                                    </td>
+                                </tr>
+                            {/for}
+                        </tbody>
+                    </table>
+                </div>
+            {/if}
+        </div>
+    </div>
+</body>
+</html>

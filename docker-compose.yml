@@ -1,0 +1,21 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:latest
+    command: start-dev --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    volumes:
+      - ./src/main/resources/realm-export.json:/opt/keycloak/data/import/realm.json:ro
+    ports:
+      - "8081:8080"
+
+  quarkus-app:
+    build: .
+    ports:
+      - "8081:8080"
+    environment:
+      QUARKUS_OIDC_AUTH_SERVER_URL: http://keycloak:8080/realms/CashJournal
+      QUARKUS_OIDC_CLIENT_ID: cashjournal-frontend
+    depends_on:
+      - keycloak

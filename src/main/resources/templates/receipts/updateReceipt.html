@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Beleg bearbeiten</title>
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/receipts.css">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="view-header">
+            <a href="javascript:history.back()" class="back-link"><iconify-icon icon="mdi:arrow-left"></iconify-icon></a>
+            <h1>Beleg bearbeiten</h1>
+        </header>
+
+        <div class="card form-card">
+            <form id="receiptForm" method="post" action="/journals/{journal.id}/receipts/{receipt.id}/update" class="styled-form">
+                <div class="input-group">
+                    <label>Beschreibung</label>
+                    <input type="text" name="name" value="{receipt.name}" required>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Datum</label>
+                        <input type="date" name="date" value="{receipt.date}" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Betrag (€)</label>
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <input type="number" id="amountField" step="0.01" name="amount" min="0.01" placeholder="0,00" required style="flex: 1;" value="{receipt.amount}">
+                            
+                            <div class="button-group">
+                                <input type="radio" name="type" value="plus" id="typePlus" checked>
+                                <label for="typePlus" class="btn-radio">Einnahme</label>
+                                
+                                <input type="radio" name="type" value="minus" id="typeMinus">
+                                <label for="typeMinus" class="btn-radio">Ausgabe</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Anhang</label>
+                    <input type="text" name="photoPath" value="{receipt.photoPath}">
+                </div>
+
+                <div class="form-actions">
+                    <a href="javascript:history.back()" class="btn-cancel">Abbrechen</a>
+                    <button type="submit" class="btn-submit">Änderungen speichern</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+        document.getElementById("receiptForm").addEventListener("submit", function (e) {
+            const amountField = document.getElementById("amountField");
+            const selectedType = document.querySelector('input[name="type"]:checked').value;
+
+            if (selectedType === "minus" && amountField.value > 0) {
+                amountField.value = (parseFloat(amountField.value) * -1).toFixed(2);
+            }
+
+            const journalId = document.getElementById("journals").value;
+            this.action = "/journals/" + encodeURIComponent(journalId) + "/receipts/post";
+        });
+    </script>
+</body>
+</html>

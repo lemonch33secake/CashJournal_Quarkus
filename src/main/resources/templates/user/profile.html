@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CashJournal - Profil</title>
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/profile.css">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-link">
+            <iconify-icon icon="mdi:arrow-left"></iconify-icon>
+        </a>
+
+        <div class="card profile-card">
+            <div class="profile-header">
+                <div id="avatar" class="profile-icon"></div>
+                <h2 class="profile-username">{username}</h2>
+            </div>
+
+            <div class="profile-info">
+                <div class="info-item">
+                    <iconify-icon icon="mdi:account"></iconify-icon>
+                    <span>{firstName} {lastName}</span>
+                </div>
+                <div class="info-item">
+                    <iconify-icon icon="mdi:email"></iconify-icon>
+                    <span>{email}</span>
+                </div>
+            </div>
+
+            <div class="profile-actions">
+                <a href="{accountUrl}" class="btn-primary" target="_blank">
+                    <iconify-icon icon="mdi:pencil-outline"></iconify-icon> Profil bearbeiten
+                </a>
+                <a href="/logout" class="btn-secondary">
+                    <iconify-icon icon="mdi:logout-variant"></iconify-icon> Abmelden
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const initials = ("{firstName}"[0] || "") + ("{lastName}"[0] || "");
+        document.getElementById("avatar").innerText = initials.toUpperCase();
+    </script>
+</body>
+</html>

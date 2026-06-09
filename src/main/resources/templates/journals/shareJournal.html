@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Journal teilen</title>
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/journals.css">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="view-header">
+            <a href="/journals/getall" class="back-link"><iconify-icon icon="mdi:arrow-left"></iconify-icon></a>
+            <div class="header-info">
+                <h1>Journal teilen</h1>
+                <div class="date-badge">{journal.name}</div>
+            </div>
+        </header>
+
+        <div class="card form-card share-container">
+            <div class="search-row">
+                <div class="input-group">
+                    <label>Nutzer suchen</label>
+                    <input id="search" placeholder="Benutzernamen eingeben..." autocomplete="off">
+                </div>
+                <button id="searchBtn" class="btn-primary search-btn">
+                    <iconify-icon icon="mdi:magnify" style="font-size: 1.5rem;"></iconify-icon>
+                </button>
+            </div>
+
+            <div id="results" class="search-results">
+                </div>
+
+            <div id="selectedInfo" class="selected-user-info"></div>
+
+            <form id="shareForm" method="POST" action="/journals/{journal.id}/share">
+                <input type="hidden" name="username" id="selectedUser">
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" onclick="window.location='/journals/getall'">Abbrechen</button>
+                    <button type="submit" id="submitBtn" class="btn-submit" disabled>
+                        <iconify-icon icon="mdi:share-variant"></iconify-icon> Teilen
+                    </button>
+                </div>
+            </form>
+            <div id="error" class="error-message"></div>
+        </div>
+    </div>
+    <script src="/js/share-search.js" defer></script>
+</body>
+</html>

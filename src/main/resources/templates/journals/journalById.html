@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>{journal.name}</title>
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/journals.css">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="view-header">
+    <a href="/journals/getall" class="back-link"><iconify-icon icon="mdi:arrow-left"></iconify-icon></a>
+    <div class="header-info">
+        <h1>{journal.name}</h1>
+        <div style="display: flex; gap: 10px; align-items: center;">
+            <div class="date-badge">{journal.start} — {journal.end}</div>
+            <div class="date-badge {#if totalAmount < 0}amount-negative{#else}amount-positive{/if}">
+                Gesamt: {totalAmount} €
+            </div>
+        </div>
+    </div>
+</header>
+
+        <div class="main-actions">
+            <form method="get" action="/journals/{journal.id}/getAddById">
+                <button type="submit" class="btn-primary">
+                    <iconify-icon icon="mdi:plus-circle"></iconify-icon> Beleg erstellen
+                </button>
+            </form>
+        </div>
+
+        <div class="card table-card">
+            {#if journal}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Datum</th>
+                            <th>Beschreibung</th>
+                            <th>Betrag</th>
+                            <th class="text-right">Aktion</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {#for receipt in journal.receipt}
+                            <tr class="clickable-row">
+                                <td onclick="window.location.href='/journals/{journal.id}/receipts/{receipt.id}/get'">
+                                    <span class="date-text">{receipt.date}</span>
+                                </td>
+                                <td onclick="window.location.href='/journals/{journal.id}/receipts/{receipt.id}/get'">
+                                    <span class="journal-name">{receipt.name}</span>
+                                </td>
+                                <td onclick="window.location.href='/journals/{journal.id}/receipts/{receipt.id}/get'">
+                                    <span class="amount-text {#if receipt.amount < 0}amount-negative{#else}amount-positive{/if}">
+                                        {receipt.amount} €
+                                    </span>
+                                </td>
+                                <td class="text-right">
+                                    <div class="action-group">
+                                        <form method="post" action="/journals/{journal.id}/receipts/{receipt.id}/delete">
+                                            <button type="submit" class="action-btn delete-btn" title="Löschen">
+                                                <iconify-icon icon="mdi:trash-can-outline"></iconify-icon>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        {/for}
+                    </tbody>
+                </table>
+            {#else}
+                <div class="empty-state">
+                    <p>Journal existiert nicht</p>
+                </div>
+            {/if}
+        </div>
+    </div>
+</body>
+</html>
